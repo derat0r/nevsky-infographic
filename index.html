@@ -56,6 +56,20 @@
             margin-top: 10px;
             font-weight: 400;
         }
+
+        /* ДОБАВЛЕННЫЙ БЛОК ДЛЯ ДАННЫХ СТУДЕНТА */
+        .author-info {
+            margin-top: 25px;
+            font-size: 1.1em;
+            color: #555;
+            line-height: 1.5;
+        }
+        .author-info span {
+            display: block;
+        }
+        .author-info span:first-child {
+            font-weight: 500;
+        }
         
         .section {
             padding: 60px 0;
@@ -119,7 +133,7 @@
             margin-bottom: 15px;
         }
 
-        /* Хронология - ПЕРЕРАБОТАННЫЙ БЛОК */
+        /* Хронология */
         .timeline {
             position: relative;
             padding: 20px 0;
@@ -158,7 +172,7 @@
         
         .timeline-icon {
             position: absolute;
-            top: 20px; /* Фиксированное положение сверху */
+            top: 20px;
             left: 50%;
             transform: translateX(-50%);
             width: 44px;
@@ -174,13 +188,13 @@
             border: 4px solid var(--main-bg-color);
         }
 
-        .timeline-content::after { /* Стрелка-указатель */
+        .timeline-content::after {
             content: '';
             position: absolute;
             width: 0;
             height: 0;
             border-style: solid;
-            top: 28px; /* Выравнивание по иконке */
+            top: 28px;
         }
         
         .timeline-item:nth-child(odd) .timeline-content::after {
@@ -189,7 +203,6 @@
             border-color: transparent transparent transparent var(--card-bg-color);
         }
 
-        /* Тонкая линия-указатель */
          .timeline-item:nth-child(odd) .timeline-content::before {
             content: '';
             position: absolute;
@@ -330,12 +343,10 @@
             margin-top: 5px;
         }
         
+        /* ИЗМЕНЕННЫЙ ФУТЕР */
         footer {
-            text-align: center;
-            padding: 30px;
+            padding: 20px;
             margin-top: 40px;
-            font-size: 0.9em;
-            color: #888;
             border-top: 1px solid var(--border-color);
         }
 
@@ -350,7 +361,7 @@
             .timeline-item { width: 100%; padding-left: 65px; padding-right: 15px; }
             .timeline-item:nth-child(odd), .timeline-item:nth-child(even) { left: 0; }
             .timeline-icon { left: 22px; }
-            .timeline-content::after, .timeline-content::before { display: none; } /* Убираем стрелки на мобильных */
+            .timeline-content::after, .timeline-content::before { display: none; }
         }
     </style>
 </head>
@@ -360,6 +371,11 @@
         <header>
             <h1>Александр Ярославич Невский</h1>
             <p class="subtitle">«Росов, усердный защитник»</p>
+            <!-- ДОБАВЛЕН БЛОК С ДАННЫМИ -->
+            <div class="author-info">
+                <span>Выполнил: Смирнов Александр Вячеславович</span>
+                <span>Группа: J3210 | Поток: 1.2</span>
+            </div>
         </header>
 
         <main>
@@ -509,7 +525,7 @@
             </section>
         </main>
         <footer>
-            <p>Инфографика подготовлена на основе предоставленного лекционного материала. 2024 г.</p>
+            <!-- Футер оставлен для структурной целостности, но текст убран -->
         </footer>
     </div>
 </body>

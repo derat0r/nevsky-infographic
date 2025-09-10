@@ -3,26 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Инфографика: Князь Александр Невский — Воин и Дипломат</title>
+    <title>Инфографика: Князь Александр Невский — Политика и Наследие</title>
     <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
     <style>
         :root {
-            --main-bg-color: #f8f7f2;
-            --text-color: #2c2c2c;
-            --primary-color: #8B0000; /* Глубокий красный, цвет княжеской власти */
-            --secondary-color: #003366; /* Темно-синий, цвет мудрости и стратегии */
-            --accent-color: #D4AF37; /* Золотой, цвет Орды и святости */
+            --main-bg-color: #fdfcf9;
+            --text-color: #333333;
+            --primary-color: #9B1C1C; /* Более глубокий, винный красный */
+            --secondary-color: #002D5B; /* Более темный, строгий синий */
+            --accent-color: #C9A847; /* Приглушенный золотой */
             --card-bg-color: #ffffff;
-            --border-color: #e0e0e0;
+            --border-color: #e5e5e5;
         }
 
         body {
             font-family: 'Roboto', sans-serif;
+            font-weight: 400;
             line-height: 1.7;
             background-color: var(--main-bg-color);
+            background-image: url('https://www.transparenttextures.com/patterns/subtle-white-feathers.png'); /* Едва заметная текстура */
             color: var(--text-color);
             margin: 0;
             padding: 0;
@@ -37,59 +39,42 @@
         header {
             text-align: center;
             padding: 40px 20px;
-            border-bottom: 4px solid var(--primary-color);
-            background: linear-gradient(rgba(255,255,255,0.8), rgba(255,255,255,0.8)), url('https://i.imgur.com/gK9lY3j.png') center center; /* Текстура пергамента */
+            border-bottom: 3px solid var(--primary-color);
         }
 
         header h1 {
             font-family: 'Merriweather', serif;
-            font-size: 3.5em;
+            font-size: 3.2em;
             color: var(--primary-color);
             margin: 0;
-            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
         }
         
         header .subtitle {
             font-family: 'Merriweather', serif;
-            font-size: 1.6em;
+            font-size: 1.5em;
             color: var(--text-color);
             margin-top: 10px;
+            font-weight: 400;
         }
         
-        .quote {
-            font-style: italic;
-            font-size: 1.2em;
-            color: var(--secondary-color);
-            margin: 30px auto 0;
-            padding: 0 10%;
-            position: relative;
-        }
-        
-        .quote-source {
-            display: block;
-            text-align: right;
-            font-size: 0.9em;
-            margin-top: 10px;
-            color: #555;
-        }
-
         .section {
-            padding: 50px 0;
+            padding: 60px 0;
         }
 
         .section-title {
             font-family: 'Merriweather', serif;
-            font-size: 2.5em;
+            font-size: 2.4em;
             text-align: center;
-            margin-bottom: 40px;
+            margin-bottom: 50px;
             color: var(--secondary-color);
+            font-weight: 700;
             position: relative;
         }
         
         .section-title::after {
             content: '';
             display: block;
-            width: 80px;
+            width: 70px;
             height: 3px;
             background-color: var(--accent-color);
             margin: 15px auto 0;
@@ -105,13 +90,20 @@
         .context-card {
             background: var(--card-bg-color);
             padding: 25px;
-            border-radius: 8px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border-radius: 4px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-color);
             border-top: 4px solid;
             text-align: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .context-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
         }
         
-        .context-card.internal { border-color: #6c757d; } /* Серый - цвет раздора */
+        .context-card.internal { border-color: #6c757d; }
         .context-card.east { border-color: var(--accent-color); }
         .context-card.west { border-color: var(--secondary-color); }
         
@@ -123,11 +115,11 @@
         }
         
         .context-card i {
-            font-size: 3em;
+            font-size: 2.8em;
             margin-bottom: 15px;
         }
 
-        /* Timeline */
+        /* Хронология - ПЕРЕРАБОТАННЫЙ БЛОК */
         .timeline {
             position: relative;
             padding: 20px 0;
@@ -139,7 +131,7 @@
             left: 50%;
             top: 0;
             bottom: 0;
-            width: 4px;
+            width: 3px;
             background-color: var(--border-color);
             transform: translateX(-50%);
         }
@@ -149,121 +141,149 @@
             width: 50%;
             padding: 10px 40px;
             box-sizing: border-box;
-            margin-bottom: 20px;
+            margin-bottom: 30px;
         }
 
-        .timeline-item:nth-child(odd) {
-            left: 0;
-            text-align: right;
-        }
-
-        .timeline-item:nth-child(even) {
-            left: 50%;
-            text-align: left;
-        }
+        .timeline-item:nth-child(odd) { left: 0; }
+        .timeline-item:nth-child(even) { left: 50%; }
 
         .timeline-content {
             background-color: var(--card-bg-color);
-            padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
-            position: relative;
+            padding: 20px 25px;
+            border-radius: 4px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
             border: 1px solid var(--border-color);
+            position: relative;
         }
         
         .timeline-icon {
             position: absolute;
-            top: 50%;
+            top: 20px; /* Фиксированное положение сверху */
             left: 50%;
-            transform: translate(-50%, -50%);
-            width: 50px;
-            height: 50px;
+            transform: translateX(-50%);
+            width: 44px;
+            height: 44px;
             background-color: var(--secondary-color);
             color: white;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.5em;
+            font-size: 1.4em;
             z-index: 10;
             border: 4px solid var(--main-bg-color);
+        }
+
+        .timeline-content::after { /* Стрелка-указатель */
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            top: 28px; /* Выравнивание по иконке */
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-content::after {
+            right: -10px;
+            border-width: 10px 0 10px 10px;
+            border-color: transparent transparent transparent var(--card-bg-color);
+        }
+
+        /* Тонкая линия-указатель */
+         .timeline-item:nth-child(odd) .timeline-content::before {
+            content: '';
+            position: absolute;
+            top: 38px;
+            right: -25px;
+            width: 25px;
+            height: 1px;
+            background: var(--border-color);
+        }
+
+        .timeline-item:nth-child(even) .timeline-content::after {
+            left: -10px;
+            border-width: 10px 10px 10px 0;
+            border-color: transparent var(--card-bg-color) transparent transparent;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content::before {
+            content: '';
+            position: absolute;
+            top: 38px;
+            left: -25px;
+            width: 25px;
+            height: 1px;
+            background: var(--border-color);
         }
         
         .timeline-date {
             font-family: 'Merriweather', serif;
             font-weight: 700;
-            font-size: 1.5em;
+            font-size: 1.4em;
             color: var(--primary-color);
         }
         
         .timeline-title {
             font-weight: 500;
-            font-size: 1.2em;
+            font-size: 1.15em;
             margin-top: 5px;
             margin-bottom: 8px;
+            color: var(--secondary-color);
+        }
+        .timeline-item p {
+            font-size: 0.95em;
+            margin-bottom: 0;
         }
 
-        /* Две стратегии */
+        /* Двойственная политика */
         .dual-policy-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 40px;
+            align-items: stretch;
         }
 
         .policy-card {
             background: var(--card-bg-color);
             padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-            text-align: center;
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
         }
 
         .policy-card h3 {
             font-family: 'Merriweather', serif;
             font-size: 2em;
             margin-top: 0;
-        }
-        
-        .policy-card .icon {
-            font-size: 4em;
-            margin-bottom: 20px;
+            text-align: center;
         }
         
         .policy-card .goal {
             font-style: italic;
             color: #555;
-            margin: 20px 0;
-            font-size: 1.1em;
+            margin: 15px 0 25px;
+            font-size: 1.05em;
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-left: 3px solid;
+            flex-grow: 1;
         }
         
-        .policy-card ul {
-            list-style-type: none;
-            padding: 0;
-            text-align: left;
-        }
+        .warrior .goal { border-color: var(--primary-color); }
+        .diplomat .goal { border-color: var(--accent-color); }
         
-        .policy-card ul li {
-            padding-left: 1.5em;
-            position: relative;
-            margin-bottom: 10px;
-        }
-        
-        .policy-card ul li::before {
-            content: '✓';
-            position: absolute;
-            left: 0;
-            font-weight: bold;
-        }
-        
-        .warrior .icon, .warrior h3, .warrior ul li::before { color: var(--primary-color); }
-        .diplomat .icon, .diplomat h3, .diplomat ul li::before { color: var(--accent-color); }
+        .policy-card h3.warrior { color: var(--primary-color); }
+        .policy-card h3.diplomat { color: var(--accent-color); }
 
-        /* Тактика сражений */
+        /* Военное искусство */
         .battle-card {
             background: var(--card-bg-color);
             padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
             margin-bottom: 30px;
             border-left: 5px solid var(--primary-color);
         }
@@ -278,49 +298,44 @@
         .battle-card h4 {
             font-weight: 500;
             color: var(--secondary-color);
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 5px;
-            margin-top: 20px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 8px;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-size: 1.1em;
         }
-        
+
         /* Наследие */
-        .legacy-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-        }
         .legacy-item {
             background: var(--card-bg-color);
             padding: 25px;
-            border-radius: 8px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-        }
-        .legacy-item i {
-            font-size: 2.5em;
-            color: var(--secondary-color);
-            float: left;
-            margin-right: 20px;
-        }
-        .legacy-item h4 {
-            font-family: 'Merriweather', serif;
-            margin-top: 0;
-            color: var(--secondary-color);
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
         }
         
         blockquote {
             font-style: italic;
             padding: 10px 20px;
-            margin: 15px 0;
+            margin: 20px 0 0;
             border-left: 3px solid var(--accent-color);
-            background-color: #f9f9f9;
+            background-color: #fafafa;
+            font-size: 0.9em;
         }
-
+        blockquote .author {
+            display: block;
+            text-align: right;
+            font-style: normal;
+            font-weight: 500;
+            margin-top: 5px;
+        }
+        
         footer {
             text-align: center;
-            padding: 20px;
+            padding: 30px;
             margin-top: 40px;
             font-size: 0.9em;
-            color: #777;
+            color: #888;
             border-top: 1px solid var(--border-color);
         }
 
@@ -331,10 +346,11 @@
 
         @media screen and (max-width: 768px) {
             header h1 { font-size: 2.5em; }
-            .timeline::before { left: 25px; }
-            .timeline-item { width: 100%; padding-left: 70px; padding-right: 15px; }
-            .timeline-item:nth-child(odd), .timeline-item:nth-child(even) { left: 0; text-align: left; }
-            .timeline-icon { left: 25px; }
+            .timeline::before { left: 22px; }
+            .timeline-item { width: 100%; padding-left: 65px; padding-right: 15px; }
+            .timeline-item:nth-child(odd), .timeline-item:nth-child(even) { left: 0; }
+            .timeline-icon { left: 22px; }
+            .timeline-content::after, .timeline-content::before { display: none; } /* Убираем стрелки на мобильных */
         }
     </style>
 </head>
@@ -342,191 +358,159 @@
 
     <div class="container">
         <header>
-            <h1>Александр Невский</h1>
+            <h1>Александр Ярославич Невский</h1>
             <p class="subtitle">«Росов, усердный защитник»</p>
-            <div class="quote">
-                «Идите и скажите всем в чужих краях, что Русь жива. Пусть без страха жалуют к нам в гости, но если кто с мечом к нам войдёт, тот от меча и погибнет. На том стоит и стоять будет русская земля.»
-                <span class="quote-source">Слова князя из к/ф «Александр Невский» (реж. С. Эйзенштейн, Д. Васильев, 1938)</span>
-            </div>
         </header>
 
         <main>
             <section class="section">
-                <h2 class="section-title">Расколотый мир: Русь в XIII веке</h2>
+                <h2 class="section-title">Исторический контекст: Русь в XIII веке</h2>
                 <div class="context-trio-grid">
                     <div class="context-card internal">
                         <i class="fas fa-users-slash" style="color: #6c757d;"></i>
                         <h3>Внутренний раздор</h3>
-                        <p>Постоянные княжеские усобицы ослабили Русь, разрушив единое политическое и военное пространство. Яркий пример — поражение на реке Калке в 1223 году, где разобщенность князей привела к разгрому объединенного русско-половецкого войска.</p>
+                        <p>Княжеские междоусобицы ослабили военный и политический потенциал Руси. Отсутствие единства стало одной из ключевых причин разгрома на реке Калке (1223) и неспособности организовать единый отпор монгольскому нашествию.</p>
                     </div>
                     <div class="context-card east">
                         <i class="fas fa-dragon" style="color: var(--accent-color);"></i>
                         <h3>Угроза с Востока</h3>
-                        <p>Монгольское нашествие (1237-1241) привело к devastation русских земель и установлению даннической зависимости от Золотой Орды. Это требовало не военной силы, а высочайшего дипломатического искусства для выживания нации.</p>
+                        <p>Батыево нашествие (1237-1241) привело к разорению большинства русских земель и установлению системы зависимости от Золотой Орды. Эта угроза требовала гибкой дипломатии для сохранения народа и веры.</p>
                     </div>
                     <div class="context-card west">
                         <i class="fas fa-chess-knight" style="color: var(--secondary-color);"></i>
-                        <h3>Натиск с Запада</h3>
-                        <p>Пользуясь ослаблением Руси, шведские феодалы и немецкие рыцарские ордены (Тевтонский и Ливонский), поддержанные Папой Римским, усилили экспансию. Целью было не только завоевание земель, но и обращение населения в католичество.</p>
+                        <h3>Экспансия с Запада</h3>
+                        <p>Шведские и немецкие рыцарские ордены, пользуясь ослаблением Руси, начали активную экспансию на её северо-западные территории. Эта агрессия, поддерживаемая Римом, несла угрозу не только суверенитету, но и православной идентичности.</p>
                     </div>
                 </div>
             </section>
             
             <section class="section">
-                <h2 class="section-title">Путь Защитника: Ключевые этапы жизни</h2>
+                <h2 class="section-title">Хронология правления: Ключевые события</h2>
                 <div class="timeline">
-                    <!-- 1221 -->
+                    <!-- События хронологии -->
                     <div class="timeline-item">
                         <div class="timeline-icon"><i class="fas fa-baby"></i></div>
                         <div class="timeline-content">
                             <div class="timeline-date">~1221</div>
-                            <div class="timeline-title">Рождение и имя</div>
-                            <p>Рождается в Переславле-Залесском. Имя Александр («защитник людей») было редким для Рюриковичей того времени, что символически предначертало его судьбу.</p>
+                            <div class="timeline-title">Рождение</div>
+                            <p>Родился в Переславле-Залесском в семье князя Ярослава Всеволодовича. Получил редкое для Рюриковичей имя Александр («защитник людей»).</p>
                         </div>
                     </div>
-                     <!-- 1228 -->
                     <div class="timeline-item">
                         <div class="timeline-icon"><i class="fas fa-cut"></i></div>
                         <div class="timeline-content">
                             <div class="timeline-date">~1228</div>
                             <div class="timeline-title">Княжеский постриг</div>
-                            <p>Проходит обряд посвящения в воины в Спасо-Преображенском соборе. Этот ритуал знаменовал переход из детства в отрочество, после чего юный князь получал свой первый меч и начинал учиться ратному делу.</p>
+                            <p>Прошёл обряд посвящения в воины, знаменовавший начало его военного воспитания и подготовки к будущему правлению.</p>
                         </div>
                     </div>
-                    <!-- 1236 -->
                     <div class="timeline-item">
                         <div class="timeline-icon"><i class="fas fa-chess-rook"></i></div>
                         <div class="timeline-content">
                             <div class="timeline-date">1236</div>
-                            <div class="timeline-title">Князь Новгородский</div>
-                            <p>В 15 лет становится самостоятельным новгородским князем. Его главной задачей становится защита северо-западных рубежей, и он сразу начинает укреплять границы, строя крепости по реке Шелони.</p>
+                            <div class="timeline-title">Начало княжения в Новгороде</div>
+                            <p>Стал самостоятельным новгородским князем, приняв на себя ответственность за оборону северо-западных рубежей Руси.</p>
                         </div>
                     </div>
-                    <!-- 1240 -->
                     <div class="timeline-item">
                         <div class="timeline-icon"><i class="fas fa-water"></i></div>
                         <div class="timeline-content">
                             <div class="timeline-date">1240</div>
-                            <div class="timeline-title">Невская битва и изгнание</div>
-                            <p>Разгромив шведов, получает прозвище «Невский». Однако вскоре из-за конфликта с новгородским боярством вынужден покинуть город, что демонстрирует сложные отношения князя с вечевой республикой.</p>
+                            <div class="timeline-title">Невская битва</div>
+                            <p>Одержал победу над шведским отрядом на реке Неве, предотвратив попытку захвата стратегически важных территорий и получив прозвище «Невский».</p>
                         </div>
                     </div>
-                    <!-- 1242 -->
                     <div class="timeline-item">
                         <div class="timeline-icon"><i class="fas fa-icicles"></i></div>
                         <div class="timeline-content">
                             <div class="timeline-date">1242</div>
                             <div class="timeline-title">Ледовое побоище</div>
-                            <p>Возвращается по зову новгородцев, освобождает Псков и одерживает решающую победу над Ливонским орденом на Чудском озере, надолго остановив крестоносную агрессию.</p>
+                            <p>Разгромил войско Ливонского ордена на льду Чудского озера, остановив крестоносную экспансию на Восток на несколько десятилетий.</p>
                         </div>
                     </div>
-                    <!-- 1247-1249 -->
                     <div class="timeline-item">
                         <div class="timeline-icon"><i class="fas fa-scroll"></i></div>
                         <div class="timeline-content">
-                            <div class="timeline-date">1247-1249</div>
-                            <div class="timeline-title">Первый путь в Орду</div>
-                            <p>Совершает опаснейшее путешествие в столицу Монгольской империи Каракорум. Становится свидетелем отравления своего отца и начинает сложную дипломатическую игру за сохранение власти и народа.</p>
+                            <div class="timeline-date">1247</div>
+                            <div class="timeline-title">Первая поездка в Орду</div>
+                            <p>Отправился в столицу Монгольской империи для подтверждения прав на княжение, начав сложный путь дипломатических отношений с ханами.</p>
                         </div>
                     </div>
-                     <!-- 1252 -->
                     <div class="timeline-item">
                         <div class="timeline-icon"><i class="fas fa-crown"></i></div>
                         <div class="timeline-content">
                             <div class="timeline-date">1252</div>
-                            <div class="timeline-title">Великий князь Владимирский</div>
-                            <p>Получает ярлык на великое княжение, став формально главным правителем Руси. Его политика направлена на предотвращение карательных ордынских набегов и восстановление разоренных земель.</p>
+                            <div class="timeline-title">Великое княжение Владимирское</div>
+                            <p>Получил от хана ярлык на великое княжение, став старшим среди русских князей и ответственным за отношения с Ордой.</p>
                         </div>
                     </div>
-                    <!-- 1263 -->
                     <div class="timeline-item">
                         <div class="timeline-icon"><i class="fas fa-cross"></i></div>
                         <div class="timeline-content">
                             <div class="timeline-date">1263</div>
-                            <div class="timeline-title">Последний подвиг и кончина</div>
-                            <p>Возвращаясь из последней поездки в Орду, где он "отмолил" русских людей от участия в монгольских походах, тяжело заболевает и умирает в Городце, приняв перед смертью монашескую схиму с именем Алексий.</p>
+                            <div class="timeline-title">Кончина</div>
+                            <p>Скончался в Городце, возвращаясь из последней поездки в Орду. Перед смертью принял монашеский постриг с именем Алексий.</p>
                         </div>
                     </div>
                 </div>
             </section>
             
             <section class="section">
-                <h2 class="section-title">Две стратегии выживания</h2>
+                <h2 class="section-title">Двойственная политика: Война и Дипломатия</h2>
                 <div class="dual-policy-grid">
-                    <div class="policy-card warrior">
-                        <div class="icon"><i class="fas fa-shield-alt"></i></div>
-                        <h3>Воин Запада</h3>
-                        <p class="goal">«Ни пяди родной земли врагу. Бескомпромиссная защита границ и православной веры от военной и идеологической агрессии».</p>
-                        <ul>
-                            <li><strong>Военное превосходство:</strong> Решительные победы в Невской битве и Ледовом побоище.</li>
-                            <li><strong>Активная оборона:</strong> Успешные походы против литовских племен для прекращения набегов.</li>
-                            <li><strong>Устрашение:</strong> Демонстрация военной мощи, заставившая западных соседей надолго отказаться от планов вторжения.</li>
-                        </ul>
+                    <div class="policy-card">
+                        <h3 class="warrior">Стратегия на Западе</h3>
+                        <p class="goal"><strong>Цель:</strong> Вооружённое сопротивление. Бескомпромиссная защита территориальной целостности и православной веры от любой внешней агрессии.</p>
                     </div>
-                     <div class="policy-card diplomat">
-                        <div class="icon"><i class="fas fa-handshake"></i></div>
-                        <h3>Дипломат Востока</h3>
-                        <p class="goal">«Смирением перед силой сохранить главное — народ и веру. Предотвратить новые разорения ценой тяжелых компромиссов».</p>
-                        <ul>
-                            <li><strong>Признание сюзеренитета:</strong> Личные поездки в Орду для получения ярлыка на княжение.</li>
-                            <li><strong>Защита народа:</strong> Дипломатическое предотвращение участия русских воинов в походах монголов.</li>
-                            <li><strong>Умиротворение:</strong> Подавление антиордынских восстаний, чтобы избежать карательных экспедиций и спасти города от уничтожения.</li>
-                        </ul>
+                     <div class="policy-card">
+                        <h3 class="diplomat">Стратегия на Востоке</h3>
+                        <p class="goal"><strong>Цель:</strong> Дипломатическое лавирование. Признание верховной власти хана для предотвращения карательных походов, сохранения народа и накопления сил.</p>
                     </div>
                 </div>
             </section>
             
              <section class="section">
-                <h2 class="section-title">Тактический гений: Анализ сражений</h2>
+                <h2 class="section-title">Военное искусство: Анализ ключевых сражений</h2>
                 <div class="battle-card">
-                    <h3>Невская битва (1240)</h3>
-                    <h4>Контекст</h4>
-                    <p>Шведы высадились в устье Ижоры, уверенные в своей безопасности. Их целью был захват Ладоги и установление контроля над торговым путем. Русь была разорена Батыем, и помощи ждать было неоткуда.</p>
-                    <h4>Тактический план</h4>
-                    <p>Александр сделал ставку на <strong>внезапность и скорость</strong>. Не дожидаясь сбора всего новгородского ополчения, он с малой дружиной совершил стремительный марш-бросок и атаковал неподготовленный лагерь шведов, лично ранив их предводителя.</p>
-                    <h4>Итог</h4>
-                    <p>План сработал идеально. Противник был разбит и сброшен на корабли. Попытка отрезать Новгород от Балтики провалилась, а авторитет молодого князя-полководца многократно возрос.</p>
+                    <h3>Невская битва (15 июля 1240 г.)</h3>
+                    <h4>Тактическая задача</h4>
+                    <p>Ликвидировать плацдарм шведского войска, высадившегося в устье Ижоры, до подхода их основных сил и до того, как они успеют укрепиться.</p>
+                    <h4>Решение</h4>
+                    <p>Александр Невский применил тактику <strong>превентивного удара</strong>. Не дожидаясь сбора полного ополчения, он с малой дружиной совершил быстрый переход и атаковал неподготовленный лагерь противника, чем вызвал панику и дезорганизацию в его рядах.</p>
                 </div>
                 <div class="battle-card">
-                    <h3>Ледовое побоище (1242)</h3>
-                    <h4>Контекст</h4>
-                    <p>После захвата Пскова рыцари Ливонского ордена угрожали непосредственно Новгороду. Их главная ударная сила — тяжелая рыцарская конница, построенная «клином» или «свиньей», считалась непобедимой в полевом сражении.</p>
-                    <h4>Тактический план</h4>
-                    <p>Невский проявил себя как выдающийся тактик: <strong>использовал особенности местности</strong> (хрупкий лед у берега) и применил классическую схему «молот и наковальня». Он намеренно ослабил центр своего войска («наковальня»), позволив рыцарскому клину увязнуть в бою, а затем ударил по флангам мощными конными полками («молот»), взяв врага в окружение.</p>
-                    <h4>Итог</h4>
-                    <p>Орден понес сокрушительные потери и был вынужден заключить мир, отказавшись от всех завоеваний. Восточная экспансия крестоносцев была остановлена на десятилетия.</p>
+                    <h3>Ледовое побоище (5 апреля 1242 г.)</h3>
+                    <h4>Тактическая задача</h4>
+                    <p>Нейтрализовать главную ударную силу Ливонского ордена — тяжёлую рыцарскую конницу, построенную клином («свиньёй»), — и нанести ему решительное поражение.</p>
+                    <h4>Решение</h4>
+                    <p>Князь использовал <strong>преимущества ландшафта</strong> и применил сложный тактический манёвр. Центр русского войска был намеренно ослаблен, чтобы принять на себя и "утопить" в своей массе удар клина, после чего мощные фланговые полки нанесли одновременный удар, замкнув кольцо окружения.</p>
                 </div>
             </section>
             
             <section class="section">
-                 <h2 class="section-title">Вечное наследие</h2>
-                 <div class="legacy-grid">
+                 <h2 class="section-title">Историческое наследие и память</h2>
+                 <div class="context-trio-grid">
                      <div class="legacy-item">
-                         <i class="fas fa-church"></i>
-                         <h4>Святой и небесный покровитель</h4>
-                         <p>Канонизирован в 1547 году. С его погребением связано предание о чуде: когда митрополит Кирилл хотел вложить в руку усопшего разрешительную грамоту, князь сам простер руку и взял ее. Почитается как защитник Русской земли и покровитель воинов.</p>
+                         <h4>Канонизация и духовное значение</h4>
+                         <p>Причислен к лику святых в 1547 году. Почитается как святой благоверный князь, небесный покровитель русского воинства и дипломатов, образец правителя, сохранившего веру и народ в тяжелейших условиях.</p>
                      </div>
                      <div class="legacy-item">
-                         <i class="fas fa-anchor"></i>
-                         <h4>Символ имперской мощи</h4>
-                         <p>Петр I видел в Невском своего предшественника в борьбе за Балтику. В 1724 году он торжественно перенес мощи князя в новую столицу — Санкт-Петербург, основав в его честь Александро-Невскую лавру. Для мощей была создана рака из первого русского серебра.</p>
-                         <blockquote>«Богу всемогущему и его угоднику, благоверному великому князю Александру Невскому, Росов усердному защитнику, презревшему прещение мучителя.» <br>— <i>Эпитафия М.В. Ломоносова на раке</i></blockquote>
+                         <h4>Государственный символ</h4>
+                         <p>Петром I был выбран как небесный покровитель новой столицы — Санкт-Петербурга. Перенос его мощей в 1724 году в Александро-Невскую лавру утвердил его образ как символ имперской мощи и борьбы за выход к Балтике.</p>
+                         <blockquote>«Богу всемогущему и его угоднику... Росов усердному защитнику, презревшему прещение мучителя.»
+                         <span class="author">М.В. Ломоносов, эпитафия на раке</span>
+                         </blockquote>
                      </div>
                      <div class="legacy-item">
-                         <i class="fas fa-medal"></i>
-                         <h4>Воплощение воинской доблести</h4>
-                         <p>В 1942 году, в разгар Великой Отечественной войны, был учрежден советский орден Александра Невского для награждения командиров. Образ князя-воина стал символом стойкости и победы. Памятник князю и его дружине у места Ледового побоища был открыт с участием псковских десантников — современных защитников Отечества.</p>
+                         <h4>Символ воинской славы</h4>
+                         <p>В 1725 году был учрежден орден Святого Александра Невского. В 1942 году, в разгар Великой Отечественной войны, был создан советский орден Александра Невского, что подчеркнуло непреходящее значение его образа как символа защиты Отечества.</p>
                      </div>
                  </div>
             </section>
-
         </main>
-
         <footer>
-            <p>Инфографика подготовлена на основе лекционного материала. 2024 г.</p>
+            <p>Инфографика подготовлена на основе предоставленного лекционного материала. 2024 г.</p>
         </footer>
-
     </div>
-
 </body>
 </html>
